@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách khách hàng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS CHUNG -->
+    <link rel="stylesheet" href="../admin/adminquat.css">
+
+    <style>
+        /* ===== FIX LAYOUT ===== */
+        .trangchu {
+            padding: 30px;
+            background: #ecf0f1;
+            min-height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .box h1 {
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        /* ===== FORM ===== */
+        .form {
+            display: grid;
+            grid-template-columns: 2fr 2fr 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .form input {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .form button {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .form button:hover {
+            background: #27ae60;
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f1f2f6;
+        }
+
+        .btn-delete {
+            padding: 6px 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tong">
+
+        <!-- ===== MENU TRÁI ===== -->
+        <div class="than">
+            <div class="logo">
+                <img src="../image/anh1.png">
+            </div>
+
+            <ul>
+                <li><a href="trangchu.html" class="menu-link">
+                        <h2>Trang chủ</h2>
+                    </a></li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Sản Phẩm</a>
+                    <ul class="sub-menu">
+                        <li><a href="qldanhmuc.html">Danh mục</a></li>
+                        <li><a href="qlthuonghieu.html">Thương hiệu</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Hóa Đơn</a>
+                    <ul class="sub-menu">
+                        <li><a href="hoadonnhap.html">Hóa đơn nhập</a></li>
+                        <li><a href="hoadonxuat.html">Hóa đơn bán</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Khách Hàng</a>
+                    <ul class="sub-menu">
+                        <li><a href="dskh.html">Danh sách khách hàng</a></li>
+                        <li><a href="cskh.html">Chăm sóc khách hàng</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Nhân Viên</a>
+                    <ul class="sub-menu">
+                        <li><a href="luong.html">Lương thưởng</a></li>
+                        <li><a href="dsnv.html">Danh sách nhân viên</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="logout">
+                <button class="logout-btn">
+                    <a href="trangchu.html">ĐĂNG XUẤT</a>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== NỘI DUNG ===== -->
+        <div class="trangchu">
+            <div class="box">
+                <h1>Danh Sách Khách Hàng</h1>
+
+                <div class="form">
+                    <input id="name" placeholder="Tên khách hàng">
+                    <input id="phone" placeholder="Số điện thoại">
+                    <input id="email" placeholder="Email">
+                    <button onclick="add()">Thêm</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên</th>
+                            <th>SĐT</th>
+                            <th>Email</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JS ===== -->
+    <script>
+        function getData() {
+            return JSON.parse(localStorage.getItem("customers")) || [];
+        }
+
+        function save(d) {
+            localStorage.setItem("customers", JSON.stringify(d));
+        }
+
+        function render() {
+            const list = document.getElementById("list");
+            list.innerHTML = "";
+
+            getData().forEach((c, i) => {
+                list.innerHTML += `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${c.name}</td>
+                    <td>${c.phone}</td>
+                    <td>${c.email}</td>
+                    <td>
+                        <button class="btn-delete" onclick="del(${i})">Xóa</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function add() {
+            const nameInput = document.getElementById("name");
+            const phoneInput = document.getElementById("phone");
+            const emailInput = document.getElementById("email");
+
+            if (
+                nameInput.value.trim() === "" ||
+                phoneInput.value.trim() === "" ||
+                emailInput.value.trim() === ""
+            ) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            const d = getData();
+            d.push({
+                name: nameInput.value.trim(),
+                phone: phoneInput.value.trim(),
+                email: emailInput.value.trim()
+            });
+
+            save(d);
+            render();
+
+            // clear input
+            nameInput.value = "";
+            phoneInput.value = "";
+            emailInput.value = "";
+        }
+
+
+        function del(i) {
+            if (!confirm("Xóa khách hàng này?")) return;
+            const d = getData();
+            d.splice(i, 1);
+            save(d);
+            render();
+        }
+
+        render();
+    </script>
+
+</body>
+
+</html>

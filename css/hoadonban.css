@@ -1,0 +1,89 @@
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    padding: 0;
+}
+
+.tieu-de {
+    background-color: #1e272e;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 0 0 10px 10px;
+}
+
+.khung-form,
+.khung-bang {
+    margin: 30px auto;
+    width: 90%;
+    max-width: 850px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e90ff;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+form button:hover {
+    background-color: #0c7ac7;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #eee;
+}
+
+th {
+    background-color: #f1f1f1;
+    color: #2c3e50;
+}
+
+td button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #e84118;
+    color: white;
+    cursor: pointer;
+}
+
+td button:hover {
+    background-color: #c23616;
+}

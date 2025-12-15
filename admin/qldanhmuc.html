@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Quản lý Danh mục</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS CHUNG ADMIN -->
+    <link rel="stylesheet" href="../admin/adminquat.css" />
+
+    <!-- CSS RIÊNG CHO DANH MỤC -->
+    <style>
+        .trangchu h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        .form-group button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #0984e3;
+            color: white;
+            cursor: pointer;
+        }
+
+        .form-group button:hover {
+            background: #0652dd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        table th {
+            background: #f1f2f6;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn-edit {
+            background: #f39c12;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tong">
+
+        <!-- MENU BÊN TRÁI (GIỐNG TRANG CHÍNH) -->
+        <div class="than">
+            <div class="logo">
+                <img src="../image/anh1.png" />
+            </div>
+
+            <ul>
+                <li>
+                    <a href="admintongquat.html" class="menu-link">
+                        <h2>Trang chủ</h2>
+                    </a>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Sản Phẩm</a>
+                    <ul class="sub-menu">
+                        <li><a href="qldanhmuc.html">Danh mục</a></li>
+                        <li><a href="qlthuonghieu.html">Thương hiệu</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Hóa Đơn</a>
+                    <ul class="sub-menu">
+                        <li><a href="hoadonnhap.html">Hóa đơn nhập</a></li>
+                        <li><a href="hoadonxuat.html">Hóa đơn bán</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Khách Hàng</a>
+                    <ul class="sub-menu">
+                        <li><a href="dskh.html">Danh sách khách hàng</a></li>
+                        <li><a href="cskh.html">Chăm sóc khách hàng</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Nhân Viên</a>
+                    <ul class="sub-menu">
+                        <li><a href="luong.html">Lương thưởng</a></li>
+                        <li><a href="dsnv.html">Danh sách nhân viên</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="logout">
+                <button class="logout-btn">
+                    <a href="admintongquat.html">ĐĂNG XUẤT</a>
+                </button>
+            </div>
+        </div>
+
+        <!-- NỘI DUNG -->
+        <div class="trangchu">
+            <h1>Quản Lý Danh Mục</h1>
+
+            <div class="form-group">
+                <input type="text" id="categoryName" placeholder="Tên danh mục">
+                <button onclick="addCategory()">Thêm danh mục</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tên danh mục</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="categoryTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- JS DANH MỤC -->
+    <script>
+        function getCategories() {
+            return JSON.parse(localStorage.getItem("categories")) || [];
+        }
+
+        function saveCategories(data) {
+            localStorage.setItem("categories", JSON.stringify(data));
+        }
+
+        function renderCategories() {
+            const table = document.getElementById("categoryTable");
+            const categories = getCategories();
+            table.innerHTML = "";
+
+            categories.forEach((cat, index) => {
+                table.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${cat}</td>
+            <td>
+              <button class="btn btn-edit" onclick="editCategory(${index})">Sửa</button>
+              <button class="btn btn-delete" onclick="deleteCategory(${index})">Xóa</button>
+            </td>
+          </tr>`;
+            });
+        }
+
+        function addCategory() {
+            const input = document.getElementById("categoryName");
+            const name = input.value.trim();
+
+            if (name === "") {
+                alert("Vui lòng nhập tên danh mục!");
+                return;
+            }
+
+            const categories = getCategories();
+            categories.push(name);
+            saveCategories(categories);
+
+            input.value = "";
+            renderCategories();
+        }
+
+        function deleteCategory(index) {
+            if (!confirm("Bạn có chắc muốn xóa danh mục này?")) return;
+            const categories = getCategories();
+            categories.splice(index, 1);
+            saveCategories(categories);
+            renderCategories();
+        }
+
+        function editCategory(index) {
+            const categories = getCategories();
+            const newName = prompt("Sửa tên danh mục:", categories[index]);
+            if (newName && newName.trim() !== "") {
+                categories[index] = newName.trim();
+                saveCategories(categories);
+                renderCategories();
+            }
+        }
+
+        renderCategories();
+    </script>
+</body>
+
+</html>

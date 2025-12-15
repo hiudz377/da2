@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Sản phẩm khuyến mãi - Gentleman</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111;
+            background: #fff;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            border-bottom: 1px solid #eee;
+        }
+
+        .topbar {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            padding: 20px 0 10px;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        nav>ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* ===== DROPDOWN ===== */
+        .dropdown {
+            position: absolute;
+            top: 150%;
+            left: 0;
+            background: #111;
+            min-width: 220px;
+            display: none;
+            z-index: 100;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 15px;
+            color: #fff;
+            font-weight: 500;
+            text-transform: none;
+            font-size: 14px;
+        }
+
+        .dropdown a:hover {
+            background: #222;
+        }
+
+        nav li:hover .dropdown {
+            display: block;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            width: 1200px;
+            margin: 20px auto;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .breadcrumb span {
+            color: #000;
+            font-weight: 600;
+        }
+
+        /* ===== TITLE ===== */
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 20px 0 30px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            width: 1200px;
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filter-bar select,
+        .filter-bar button {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .product-grid {
+            width: 1200px;
+            margin: 0 auto 80px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .product-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            border: 1px solid red;
+            color: red;
+            font-size: 12px;
+            padding: 2px 6px;
+            font-weight: 700;
+            background: #fff;
+        }
+
+        .product-name {
+            margin: 15px 0 5px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 14px;
+        }
+
+        .price .old {
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 8px;
+        }
+
+        .price .new {
+            color: red;
+            font-weight: 700;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+
+            .product-grid,
+            .filter-bar,
+            .breadcrumb {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1f1f1f;
+            color: #ccc;
+            padding: 50px 20px
+        }
+
+        .footer-top {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px
+        }
+
+        .footer h4 {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 15px
+        }
+
+        .footer ul {
+            list-style: none
+        }
+
+        .footer ul li {
+            margin-bottom: 8px;
+            font-size: 14px
+        }
+
+        .footer ul li a {
+            color: #ccc
+        }
+
+        .footer ul li a:hover {
+            text-decoration: underline
+        }
+
+        .footer-contact p {
+            font-size: 14px;
+            margin-bottom: 10px
+        }
+
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #aaa
+        }
+
+        .payments img {
+            height: 28px;
+            margin: 0 5px
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="topbar">GENTLEMAN</div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Trang Chủ</a></li>
+                <li><a href="gioithieu.html">Giới Thiệu</a></li>
+                <li>
+                    <a href="#">Sản Phẩm </a>
+
+                </li>
+                <li><a href="tintuc.html">Tin Tức</a></li>
+                <li><a href="lienhe.html">Liên Hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        Trang chủ &gt; <span>Sản phẩm </span>
+    </div>
+
+    <div class="page-title">SẢN PHẨM KHUYẾN MÃI</div>
+
+    <div class="filter-bar">
+        <select>
+            <option>Chọn theo</option>
+            <option>Giá tăng dần</option>
+            <option>Giá giảm dần</option>
+        </select>
+        <button>BẢNG</button>
+        <button>DANH SÁCH</button>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <span class="sale-badge">SALE</span>
+            <img src="../image/anh14.png" />
+            <div class="product-name">Áo sơ mi nam</div>
+            <div class="price"><span class="new">1.200.000đ</span><span class="old">1.500.000đ</span></div>
+        </div>
+
+        <div class="product-card">
+            <span class="sale-badge">SALE</span>
+            <img src="../image/anh6.png" />
+            <div class="product-name">mũ Lưỡi Trai</div>
+            <div class="price"><span class="new">1.450.000đ</span><span class="old">1.800.000đ</span></div>
+        </div>
+
+        <div class="product-card">
+            <span class="sale-badge">SALE</span>
+            <img src="../image/anh16.png" />
+            <div class="product-name">Áo thun dài tay</div>
+            <div class="price"><span class="new">990.000đ</span><span class="old">1.300.000đ</span></div>
+        </div>
+
+        <div class="product-card">
+            <span class="sale-badge">SALE</span>
+            <img src="../image/anh11.png" />
+            <div class="product-name">Áo khoác có mũ</div>
+            <div class="price"><span class="new">1.850.000đ</span><span class="old">2.300.000đ</span></div>
+        </div>
+    </div>
+
+    <!-- ===== SECTION NOI BAT & MOI ===== -->
+    <section class="page-title">SẢN PHẨM NỔI BẬT</section>
+    <div class="product-grid" id="featured">
+        <div class="product-card"><span class="sale-badge">HOT</span><img src="../image/anh12.png">
+            <div class="product-name">Áo khoác cao cấp</div>
+            <div class="price"><span class="new">2.200.000đ</span></div>
+        </div>
+        <div class="product-card"><span class="sale-badge">HOT</span><img src="../image/anh10.png">
+            <div class="product-name">Áo len Gentleman</div>
+            <div class="price"><span class="new">1.600.000đ</span></div>
+        </div>
+        <div class="product-card"><span class="sale-badge">HOT</span><img src="../image/anh18.png">
+            <div class="product-name">Sơ mi công sở</div>
+            <div class="price"><span class="new">1.350.000đ</span></div>
+        </div>
+        <div class="product-card"><span class="sale-badge">HOT</span><img src="../image/anh19.png">
+            <div class="product-name">Áo thun cao cấp</div>
+            <div class="price"><span class="new">890.000đ</span></div>
+        </div>
+    </div>
+
+    <section class="page-title">SẢN PHẨM MỚI</section>
+    <div class="product-grid" id="new">
+        <div class="product-card"><span class="sale-badge">NEW</span><img src="../image/anh20.png">
+            <div class="product-name">Áo vest mới</div>
+            <div class="price"><span class="new">3.500.000đ</span></div>
+        </div>
+        <div class="product-card"><span class="sale-badge">NEW</span><img src="../image/anh21.png">
+            <div class="product-name">Áo khoác bomber</div>
+            <div class="price"><span class="new">2.100.000đ</span></div>
+        </div>
+        <div class="product-card"><span class="sale-badge">NEW</span><img src="../image/anh23.png">
+            <div class="product-name">Áo sơ mi slimfit</div>
+            <div class="price"><span class="new">1.250.000đ</span></div>
+        </div>
+        <div class="product-card"><span class="sale-badge">NEW</span><img src="../image/anh22.png">
+            <div class="product-name">Áo thun basic</div>
+            <div class="price"><span class="new">750.000đ</span></div>
+        </div>
+    </div>
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <div class="footer-top">
+            <div>
+                <h4>THÔNG TIN</h4>
+                <ul>
+                    <li><a href="#">Trang chủ</a></li>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Sản phẩm</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>HỖ TRỢ</h4>
+                <ul>
+                    <li>Trang chủ</li>
+                    <li>Giới thiệu</li>
+                    <li>Sản phẩm</li>
+                    <li>Tin tức</li>
+                    <li>Liên hệ</li>
+                </ul>
+            </div>
+            <div>
+                <h4>HƯỚNG DẪN</h4>
+                <ul>
+                    <li>Trang chủ</li>
+                    <li>Giới thiệu</li>
+                    <li>Sản phẩm</li>
+                    <li>Tin tức</li>
+                    <li>Liên hệ</li>
+                </ul>
+            </div>
+            <div>
+                <h4>CHÍNH SÁCH</h4>
+                <ul>
+                    <li>Trang chủ</li>
+                    <li>Giới thiệu</li>
+                    <li>Sản phẩm</li>
+                    <li>Tin tức</li>
+                    <li>Liên hệ</li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>LIÊN HỆ</h4>
+                <p>📍 Tầng 6 - Tòa nhà Ladeco - 266 Đội Cấn, Hà Nội</p>
+                <p>📞 1900 6750</p>
+                <p>✉ support@sapo.vn</p>
+            </div>
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>Cung cấp bởi Sapo</p>
+            <div class="payments">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg">
+            </div>
+        </div>
+    </div>
+    <script>
+        // hover effect chung
+        [...document.querySelectorAll('.product-card img')].forEach(img => {
+            img.onmouseenter = () => img.style.transform = 'scale(1.05)';
+            img.onmouseleave = () => img.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+<script src="../js/sp.js"></script>
+
+</html>

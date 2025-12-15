@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hóa Đơn Nhập</title>
+    <link rel="stylesheet" href="../css/hoadonnhap.css" />
+</head>
+
+<body>
+    <header class="tieu-de">
+        <h1>Quản Lý Hóa Đơn Nhập - Phụ Kiện & Quần Áo Nam</h1>
+    </header>
+
+    <section class="khung-form">
+        <h2>Thêm Hóa Đơn Nhập</h2>
+        <form>
+            <label>Mã Hóa Đơn:</label>
+            <input type="text" placeholder="VD: HDN001" />
+
+            <label>Ngày Nhập:</label>
+            <input type="date" />
+
+            <label>Nhà Cung Cấp:</label>
+            <input type="text" placeholder="Tên nhà cung cấp" />
+
+            <label>Tổng Tiền:</label>
+            <input type="number" placeholder="VD: 3000000" />
+
+            <button type="submit">Lưu</button>
+            <button type="reset">Hủy</button>
+        </form>
+    </section>
+
+    <section class="khung-bang">
+        <h2>Danh Sách Hóa Đơn Nhập</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Ngày Nhập</th>
+                    <th>Nhà Cung Cấp</th>
+                    <th>Tổng Tiền</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HDN001</td>
+                    <td>2025-06-20</td>
+                    <td>Công ty Phụ Kiện Nam</td>
+                    <td>3.000.000</td>
+                    <td>
+                        <button>Sửa</button>
+                        <button>Xóa</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>

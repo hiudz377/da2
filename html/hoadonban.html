@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hóa Đơn Bán</title>
+    <link rel="stylesheet" href="../css/hoadonban.css" />
+</head>
+
+<body>
+    <header class="tieu-de">
+        <h1>Quản Lý Hóa Đơn Bán - Phụ Kiện & Quần Áo Nam</h1>
+    </header>
+
+    <section class="khung-form">
+        <h2>Thêm Hóa Đơn Bán</h2>
+        <form>
+            <label>Mã Hóa Đơn:</label>
+            <input type="text" placeholder="VD: HDB001" />
+
+            <label>Ngày Bán:</label>
+            <input type="date" />
+
+            <label>Khách Hàng:</label>
+            <input type="text" placeholder="Tên khách hàng" />
+
+            <label>Tổng Tiền:</label>
+            <input type="number" placeholder="VD: 1500000" />
+
+            <button type="submit">Lưu</button>
+            <button type="reset">Hủy</button>
+        </form>
+    </section>
+
+    <section class="khung-bang">
+        <h2>Danh Sách Hóa Đơn</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Ngày Bán</th>
+                    <th>Khách Hàng</th>
+                    <th>Tổng Tiền</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HDB001</td>
+                    <td>2025-06-21</td>
+                    <td>Lê Văn B</td>
+                    <td>1.500.000</td>
+                    <td>
+                        <button>Sửa</button>
+                        <button>Xóa</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>

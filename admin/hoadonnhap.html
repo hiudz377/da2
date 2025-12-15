@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Quản lý Hóa đơn nhập</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS CHUNG ADMIN -->
+    <link rel="stylesheet" href="../admin/adminquat.css" />
+
+    <!-- CSS RIÊNG -->
+    <style>
+        .trangchu h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .form-group button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #0984e3;
+            color: white;
+            cursor: pointer;
+        }
+
+        .form-group button:hover {
+            background: #0652dd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        table th {
+            background: #f1f2f6;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tong">
+
+        <!-- MENU TRÁI -->
+        <div class="than">
+            <div class="logo">
+                <img src="../image/anh1.png" />
+            </div>
+
+            <ul>
+                <li><a href="trangchu.html" class="menu-link">
+                        <h2>Trang chủ</h2>
+                    </a></li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Sản Phẩm</a>
+                    <ul class="sub-menu">
+                        <li><a href="qldanhmuc.html">Danh mục</a></li>
+                        <li><a href="qlthuonghieu.html">Thương hiệu</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Hóa Đơn</a>
+                    <ul class="sub-menu">
+                        <li><a href="hoadonnhap.html">Hóa đơn nhập</a></li>
+                        <li><a href="hoadonxuat.html">Hóa đơn bán</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Khách Hàng</a>
+                    <ul class="sub-menu">
+                        <li><a href="dskh.html">Danh sách khách hàng</a></li>
+                        <li><a href="cskh.html">Chăm sóc khách hàng</a></li>
+                    </ul>
+                </li>
+
+                <li class="menu">
+                    <a href="#" class="menu-link">Nhân Viên</a>
+                    <ul class="sub-menu">
+                        <li><a href="luong.html">Lương thưởng</a></li>
+                        <li><a href="dsnv.html">Danh sách nhân viên</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="logout">
+                <button class="logout-btn">
+                    <a href="trangchu.html">ĐĂNG XUẤT</a>
+                </button>
+            </div>
+        </div>
+
+        <!-- NỘI DUNG -->
+        <div class="trangchu">
+            <h1>Quản Lý Hóa Đơn Nhập</h1>
+
+            <!-- FORM -->
+            <div class="form-group">
+                <input id="mahd" placeholder="Mã HĐ">
+                <input id="nhacc" placeholder="Nhà cung cấp">
+                <input id="ngay" type="date">
+                <input id="tongtien" placeholder="Tổng tiền">
+                <button onclick="add()">Thêm</button>
+            </div>
+
+            <!-- TABLE -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã HĐ</th>
+                        <th>Nhà cung cấp</th>
+                        <th>Ngày nhập</th>
+                        <th>Tổng tiền</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+                <tbody id="list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+        function getData() {
+            return JSON.parse(localStorage.getItem("hdn")) || [];
+        }
+
+        function saveData(data) {
+            localStorage.setItem("hdn", JSON.stringify(data));
+        }
+
+        function render() {
+            const list = document.getElementById("list");
+            const data = getData();
+            list.innerHTML = "";
+
+            data.forEach((h, i) => {
+                list.innerHTML += `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${h.mahd}</td>
+                    <td>${h.nhacc}</td>
+                    <td>${h.ngay}</td>
+                    <td>${Number(h.tongtien).toLocaleString()} đ</td>
+                    <td>
+                        <button class="btn btn-delete" onclick="del(${i})">X</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function add() {
+            const mahd = document.getElementById("mahd").value.trim();
+            const nhacc = document.getElementById("nhacc").value.trim();
+            const ngay = document.getElementById("ngay").value;
+            const tongtien = document.getElementById("tongtien").value.trim();
+
+            if (!mahd || !nhacc || !ngay || !tongtien) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            const data = getData();
+            data.push({ mahd, nhacc, ngay, tongtien });
+            saveData(data);
+            render();
+
+            mahd.value = nhacc.value = tongtien.value = "";
+        }
+
+        function del(i) {
+            if (!confirm("Xóa hóa đơn này?")) return;
+            const data = getData();
+            data.splice(i, 1);
+            saveData(data);
+            render();
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh Mục Phụ Kiện & Quần Áo Nam</title>
+    <link rel="stylesheet" href="../css/danhmuc.css" />
+</head>
+
+<body>
+    <!-- Phần tiêu đề -->
+    <div class="tieu-de">
+        <img src="anh1.png" alt="Logo Thời Trang Nam" class="logo" />
+        <h1>Quản Lý Danh Mục Sản Phẩm Thời Trang Nam</h1>
+        <a href="admin.html" class="nut">Thoát</a>
+    </div>
+
+    <!-- Form nhập dữ liệu -->
+    <div class="khung-form">
+        <h2>Thêm Danh Mục Mới</h2>
+        <form>
+            <label>Mã Danh Mục:</label>
+            <input type="text" placeholder="VD: PK001" />
+
+            <label>Tên Danh Mục:</label>
+            <input type="text" placeholder="VD: Thắt lưng da" />
+
+            <label>Hình ảnh:</label>
+            <input type="file" />
+
+            <label>Mô tả:</label>
+            <textarea placeholder="Mô tả ngắn về sản phẩm..."></textarea>
+
+            <label>Chất liệu:</label>
+            <select>
+                <option>Da thật</option>
+                <option>Vải cotton</option>
+                <option>Jean</option>
+                <option>Polyester</option>
+            </select>
+
+            <label>Trạng thái:</label>
+            <select>
+                <option>Còn hàng</option>
+                <option>Hết hàng</option>
+            </select>
+
+            <button type="submit">Lưu</button>
+            <button type="reset">Hủy</button>
+        </form>
+    </div>
+
+    <!-- Danh sách hiển thị -->
+    <div class="khung-bang">
+        <h2>Danh Sách Sản Phẩm</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Hình ảnh</th>
+                    <th>Tên</th>
+                    <th>Chất liệu</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PK001</td>
+                    <td><img src="/Ảnh/belt1.png" class="anh" /></td>
+                    <td>Thắt lưng da bò</td>
+                    <td>Da thật</td>
+                    <td>Còn hàng</td>
+                    <td>
+                        <button>Sửa</button>
+                        <button>Xóa</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

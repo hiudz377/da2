@@ -1,0 +1,686 @@
+/* General Body & Container Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    /* Max width matching the image layout */
+    margin: 0 auto;
+    padding: 0 15px;
+    /* Padding for responsiveness */
+}
+
+/* Header - Top Bar */
+.top-bar {
+    background-color: #f2f2f2;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 0;
+    /* Padding inside the bar */
+    font-size: 13px;
+    color: #555;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: flex-end;
+    /* Align items to the right */
+    align-items: center;
+}
+
+.top-bar span {
+    margin-right: 20px;
+    /* Space between hotline and login */
+}
+
+.top-bar a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    /* 'ĐĂNG NHẬP' is bold */
+    transition: color 0.2s ease;
+}
+
+.top-bar a:hover {
+    color: #333;
+    /* Subtle hover effect */
+}
+
+/* Main Navigation - Nav */
+.main-nav {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    /* Subtle shadow for depth */
+}
+
+.main-nav .container {
+    display: flex;
+    justify-content: space-between;
+    /* Space out search, logo, cart */
+    align-items: center;
+    padding: 20px 0;
+    /* Vertical padding */
+}
+
+.search-box {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    /* Slightly rounded corners */
+    overflow: hidden;
+    /* Ensures button border is flush */
+}
+
+.search-box input {
+    border: none;
+    padding: 8px 10px;
+    outline: none;
+    /* Remove focus outline */
+    width: 250px;
+    /* Fixed width as per image */
+    font-size: 14px;
+    color: #555;
+}
+
+.search-box button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    /* For the magnifier icon */
+    display: flex;
+    /* For better icon centering */
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.search-box button:hover {
+    background-color: #555;
+    /* Darker on hover */
+}
+
+.logo {
+    font-family: 'Times New Roman', Times, serif;
+    /* Or a similar serif font if available */
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    letter-spacing: 2px;
+    /* Slight letter spacing */
+    text-transform: uppercase;
+}
+
+.cart a {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: #555;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.cart a:hover {
+    color: #333;
+    /* Darker on hover */
+}
+
+.cart i {
+    font-size: 20px;
+    margin-right: 8px;
+    color: #555;
+    /* Icon color */
+}
+
+/* Main Menu (ul.menu) */
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    /* Center the menu items horizontally */
+    background-color: #333;
+    padding: 0 15px;
+    /* Add padding to align with container edges if desired, or remove for full width */
+}
+
+.menu li {
+    position: relative;
+    /* For submenu positioning */
+}
+
+.menu li a {
+    display: block;
+    padding: 15px 20px;
+    /* Generous padding for clickable area */
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.menu li a:hover {
+    background-color: #555;
+}
+
+.menu li a.active {
+    /* For the 'GIỚI THIỆU' active state */
+    background-color: #555;
+}
+
+/* Submenu Styles */
+.submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    background-color: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+    /* Minimum width for submenu items */
+    z-index: 1000;
+    /* Ensure submenu is on top */
+    display: none;
+    /* Hidden by default */
+    border-top: 2px solid #555;
+    /* Small colored border on top */
+    left: 0;
+    /* Align with parent menu item */
+    top: 100%;
+    /* Position below parent menu item */
+}
+
+.menu li.has-submenu:hover>.submenu {
+    display: block;
+    /* Show submenu on hover of parent li */
+}
+
+.submenu li a {
+    color: #333;
+    padding: 10px 15px;
+    font-weight: normal;
+    /* Override bold from main menu */
+    font-size: 14px;
+    white-space: nowrap;
+    /* Prevent text wrapping */
+    text-transform: none;
+    /* Override uppercase */
+    transition: background-color 0.2s ease;
+}
+
+.submenu li a:hover {
+    background-color: #f1f1f1;
+    color: #000;
+}
+
+/* Nested Submenu Styles */
+.nested-submenu {
+    left: 100%;
+    /* Position to the right of parent menu item */
+    top: 0;
+    /* Align to the top of parent item */
+    border-top: none;
+    /* No top border for nested submenu */
+    margin-left: 2px;
+    /* Small gap between parent and nested menu */
+}
+
+.submenu li.has-submenu:hover>.nested-submenu {
+    display: block;
+    /* Show nested submenu on hover */
+}
+
+/* Arrows for submenu indicators */
+.menu li.has-submenu>a::after {
+    content: ' \25BC';
+    /* Down arrow for main menu dropdown */
+    font-size: 0.8em;
+    margin-left: 5px;
+}
+
+.submenu li.has-submenu>a::after {
+    content: ' \25B8';
+    /* Right arrow for nested submenu */
+    font-size: 0.8em;
+    margin-left: 5px;
+}
+
+
+/* Breadcrumb Styles */
+.breadcrumb {
+    padding: 15px 0;
+    background-color: #f7f7f7;
+    font-size: 14px;
+    color: #777;
+    border-bottom: 1px solid #eee;
+}
+
+.breadcrumb .container {
+    padding-left: 0;
+    /* Align with content on the left */
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: #777;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+    color: #555;
+}
+
+/* Main Content Styles */
+.content {
+    max-width: 1000px;
+    /* Slightly narrower content section as per image */
+    margin: 30px auto;
+    padding: 20px;
+    /* Internal padding */
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    /* Subtle shadow */
+}
+
+.content h1 {
+    font-size: 28px;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    /* As seen in image */
+}
+
+.content h2 {
+    font-size: 18px;
+    color: #555;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.content p {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Footer Styles */
+.footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 40px 0 20px;
+    font-size: 14px;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    /* Allows columns to wrap on smaller screens */
+}
+
+.footer-col {
+    flex: 1;
+    /* Distribute space evenly */
+    min-width: 180px;
+    /* Minimum width before wrapping */
+    margin-right: 20px;
+    /* Space between columns */
+    margin-bottom: 20px;
+    /* Space when wrapped */
+}
+
+.footer-col:last-child {
+    margin-right: 0;
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #fff;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.contact-info p i {
+    margin-right: 10px;
+    font-size: 16px;
+    margin-top: 2px;
+    /* Adjust icon alignment */
+}
+
+.bottom-footer {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    position: relative;
+    /* For back-to-top button positioning */
+}
+
+.bottom-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.copyright {
+    color: #999;
+    font-size: 13px;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: #ccc;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    /* As seen in image */
+}
+
+.footer-nav a:hover {
+    color: #fff;
+}
+
+.payment-methods img {
+    height: 25px;
+    /* Standard height for payment icons */
+    margin-left: 10px;
+    vertical-align: middle;
+    /* Align with text if any */
+}
+
+.back-to-top {
+    background-color: #555;
+    color: #fff;
+    border: none;
+    width: 40px;
+    /* Fixed width/height for square button */
+    height: 40px;
+    border-radius: 3px;
+    /* Slightly rounded corners */
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    /* Fixed position on screen */
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    /* Ensure it's above other content */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+.back-to-top:hover {
+    background-color: #333;
+}
+
+.back-to-top i {
+    font-size: 18px;
+    /* Arrow icon size */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 20px;
+        /* More padding on smaller screens */
+    }
+
+    .main-nav .container {
+        flex-direction: column;
+        /* Stack search, logo, cart vertically */
+        align-items: center;
+    }
+
+    .search-box,
+    .logo,
+    .cart {
+        margin-bottom: 15px;
+        /* Space between stacked items */
+    }
+
+    .logo {
+        order: -1;
+        /* Move logo to the top when stacked */
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        /* Allow menu items to wrap */
+        justify-content: center;
+    }
+
+    .menu li {
+        margin: 0 5px;
+        /* Reduce horizontal margin */
+    }
+
+    .submenu {
+        position: static;
+        /* Submenus become part of the flow */
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        min-width: unset;
+        display: none;
+        /* Will need JavaScript to toggle visibility on mobile */
+    }
+
+    .menu li.has-submenu:hover>.submenu {
+        display: none;
+        /* Disable hover effect for stacking */
+    }
+
+    .submenu li.has-submenu>.nested-submenu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        margin-left: 0;
+    }
+
+    .submenu li.has-submenu>a::after {
+        content: ' \25BC';
+        /* Change arrow to down for nested on mobile (if JS handled) */
+    }
+
+    .footer-columns {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-col {
+        margin-bottom: 30px;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .footer-col ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-info p {
+        justify-content: center;
+    }
+
+    .bottom-footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-nav {
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+    .footer-nav a {
+        margin: 0 10px;
+        /* Adjust spacing for stacked links */
+    }
+
+    .payment-methods {
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-box input {
+        width: 180px;
+        /* Smaller input width */
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .cart a span {
+        /* Target the text inside the cart link */
+        display: none;
+        /* Hide 'GIỎ HÀNG (0)' text to save space */
+    }
+
+    .menu li a {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .content h1 {
+        font-size: 24px;
+    }
+
+    .content h2 {
+        font-size: 16px;
+    }
+
+    .content p {
+        font-size: 14px;
+    }
+
+    .back-to-top {
+        bottom: 10px;
+        right: 10px;
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-box {
+        width: 100%;
+        /* Search box takes full width */
+    }
+
+    .search-box input {
+        flex-grow: 1;
+        /* Input fills available space */
+        width: auto;
+        /* Override fixed width */
+    }
+
+    .menu li a {
+        padding: 8px 10px;
+    }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #1f1f1f;
+    color: #ccc;
+    padding: 50px 20px
+}
+
+.footer-top {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px
+}
+
+.footer h4 {
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 15px
+}
+
+.footer ul {
+    list-style: none
+}
+
+.footer ul li {
+    margin-bottom: 8px;
+    font-size: 14px
+}
+
+.footer ul li a {
+    color: #ccc
+}
+
+.footer ul li a:hover {
+    text-decoration: underline
+}
+
+.footer-contact p {
+    font-size: 14px;
+    margin-bottom: 10px
+}
+
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #aaa
+}
+
+.payments img {
+    height: 28px;
+    margin: 0 5px
+}

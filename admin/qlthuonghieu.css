@@ -1,0 +1,80 @@
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #2d3436;
+}
+
+.tieu-de {
+    background-color: #1e272e;
+    padding: 25px;
+    text-align: center;
+}
+
+.logo {
+    width: 60px;
+    vertical-align: middle;
+}
+
+.tieu-de h1 {
+    display: inline-block;
+    color: white;
+    font-size: 26px;
+    margin-left: 10px;
+}
+
+.gioi-thieu {
+    padding: 40px;
+    text-align: center;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+.gioi-thieu h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.danh-sach-thuong-hieu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+.thuong-hieu {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    width: 280px;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.thuong-hieu:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.thuong-hieu img {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+.thuong-hieu h3 {
+    color: #0984e3;
+    margin-bottom: 8px;
+}
+
+.chan-trang {
+    background-color: #1e272e;
+    text-align: center;
+    color: white;
+    padding: 12px;
+    font-size: 14px;
+}

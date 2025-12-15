@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tin tức | Gentleman</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        body {
+            background: #fff;
+            color: #111
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+            color: #777
+        }
+
+        .top-bar .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 25px
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            border-bottom: 1px solid #e5e5e5
+        }
+
+        .header .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 4px
+        }
+
+        .search-box {
+            display: flex
+        }
+
+        .search-box input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            width: 260px
+        }
+
+        .search-box button {
+            padding: 8px 14px;
+            border: none;
+            background: #111;
+            color: #fff;
+            cursor: pointer
+        }
+
+        .cart {
+            font-size: 14px;
+            font-weight: bold
+        }
+
+        /* ===== MENU ===== */
+        .menu-wrap {
+            border-bottom: 1px solid #ddd
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            list-style: none;
+            padding: 15px 0
+        }
+
+        .menu li a {
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            padding: 10px 18px
+        }
+
+        .menu li.active a {
+            background: #111;
+            color: #fff
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            font-size: 13px;
+            color: #777
+        }
+
+        /* ===== CONTENT ===== */
+        .page-title {
+            max-width: 1200px;
+            margin: 10px auto 30px;
+            padding: 0 20px;
+            font-size: 34px;
+            font-weight: 700
+        }
+
+        .news-wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px 60px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px
+        }
+
+        /* Sidebar */
+        .news-sidebar h3 {
+            border: 2px solid #111;
+            padding: 12px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-align: center
+        }
+
+        .news-list {
+            list-style: none
+        }
+
+        .news-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .news-list li a {
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px
+        }
+
+        .news-list span {
+            font-size: 13px;
+            color: #777
+        }
+
+        /* Main news */
+        .news-main img {
+            width: 100%;
+            margin-bottom: 20px
+        }
+
+        .news-main h2 {
+            font-size: 22px;
+            margin-bottom: 15px
+        }
+
+        .news-main p {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #444
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1f1f1f;
+            color: #ccc;
+            padding: 50px 20px
+        }
+
+        .footer-top {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px
+        }
+
+        .footer h4 {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 15px
+        }
+
+        .footer ul {
+            list-style: none
+        }
+
+        .footer ul li {
+            margin-bottom: 8px;
+            font-size: 14px
+        }
+
+        .footer ul li a {
+            color: #ccc
+        }
+
+        .footer ul li a:hover {
+            text-decoration: underline
+        }
+
+        .footer-contact p {
+            font-size: 14px;
+            margin-bottom: 10px
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #aaa
+        }
+
+        .payments img {
+            height: 28px;
+            margin: 0 5px
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <span>HOTLINE: 18006750</span>
+            <span>ĐĂNG NHẬP</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm">
+                <button>🔍</button>
+            </div>
+            <div class="logo">GENTLEMAN</div>
+            <div class="cart">🛒 GIỎ HÀNG (0)</div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu-wrap">
+        <ul class="menu">
+            <li><a href="home.html">TRANG CHỦ</a></li>
+            <li><a href="gioithieu.html">GIỚI THIỆU</a></li>
+            <li><a href="sanpham.html">SẢN PHẨM</a></li>
+            <li class="active"><a href="news.html">TIN TỨC</a></li>
+            <li><a href="lienhe.html">LIÊN HỆ</a></li>
+        </ul>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">Trang chủ &nbsp;›&nbsp; <strong>Tin tức</strong></div>
+
+    <!-- TITLE -->
+    <h1 class="page-title">TIN TỨC</h1>
+
+    <!-- CONTENT -->
+    <div class="news-wrap">
+
+        <!-- Sidebar -->
+        <aside class="news-sidebar">
+            <h3>BÀI VIẾT MỚI NHẤT</h3>
+            <ul class="news-list">
+                <li>
+                    <a href="#">Màu sắc lòe loẹt dành cho phái mạnh</a>
+                    <span>26/10/2015</span>
+                </li>
+                <li>
+                    <a href="#">Sơ mi denim cho chàng khoe cá tính</a>
+                    <span>26/10/2015</span>
+                </li>
+                <li>
+                    <a href="#">Quý ông: mặc gì để "trẻ mãi không già"?</a>
+                    <span>26/10/2015</span>
+                </li>
+                <li>
+                    <a href="#">10 cách đơn giản giúp quý ông mặc đẹp</a>
+                    <span>26/10/2015</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main -->
+        <div class="news-main">
+            <img src="../image/anh20.png" alt="news">
+            <h2>Màu sắc lòe loẹt dành cho phái mạnh</h2>
+            <p>
+                Thời trang nam ngày càng đa dạng và phá cách. Những gam màu tưởng chừng chỉ dành cho phái nữ nay đã xuất
+                hiện ngày càng nhiều trong tủ đồ của các quý ông hiện đại...
+                <br><br>
+                Việc phối màu khéo léo không chỉ giúp bạn nổi bật mà còn thể hiện cá tính và phong cách riêng.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-top">
+            <div>
+                <h4>THÔNG TIN</h4>
+                <ul>
+                    <li><a href="#">Trang chủ</a></li>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Sản phẩm</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>HỖ TRỢ</h4>
+                <ul>
+                    <li>Trang chủ</li>
+                    <li>Giới thiệu</li>
+                    <li>Sản phẩm</li>
+                    <li>Tin tức</li>
+                    <li>Liên hệ</li>
+                </ul>
+            </div>
+            <div>
+                <h4>HƯỚNG DẪN</h4>
+                <ul>
+                    <li>Trang chủ</li>
+                    <li>Giới thiệu</li>
+                    <li>Sản phẩm</li>
+                    <li>Tin tức</li>
+                    <li>Liên hệ</li>
+                </ul>
+            </div>
+            <div>
+                <h4>CHÍNH SÁCH</h4>
+                <ul>
+                    <li>Trang chủ</li>
+                    <li>Giới thiệu</li>
+                    <li>Sản phẩm</li>
+                    <li>Tin tức</li>
+                    <li>Liên hệ</li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>LIÊN HỆ</h4>
+                <p>📍 Tầng 6 - Tòa nhà Ladeco - 266 Đội Cấn, Hà Nội</p>
+                <p>📞 1900 6750</p>
+                <p>✉ support@sapo.vn</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Cung cấp bởi Sapo</p>
+            <div class="payments">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg">
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

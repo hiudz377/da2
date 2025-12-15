@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Giỏ hàng - Gentleman</title>
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="top-bar">
+    <div class="header-inner">
+      <div class="logo">GENTLEMAN</div>
+      <div class="cart-link">
+        🛒 GIỎ HÀNG (<span id="cart-count">0</span>)
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== BREADCRUMB ===== -->
+  <div class="breadcrumb">
+    <a href="home.html">Trang chủ</a> › <strong>Giỏ hàng</strong>
+  </div>
+
+  <!-- ===== CART ===== -->
+  <main class="cart-container">
+
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Ảnh sản phẩm</th>
+          <th>Tên sản phẩm</th>
+          <th>Đơn giá</th>
+          <th>Số lượng</th>
+          <th>Thành tiền</th>
+          <th>Xóa</th>
+        </tr>
+      </thead>
+
+      <!-- 👇 JS render động vào đây -->
+      <tbody id="cart-items"></tbody>
+    </table>
+
+    <!-- ===== ACTIONS ===== -->
+    <div class="cart-actions">
+      <a href="btl.html" class="continue-shopping">
+        ← Tiếp tục mua hàng
+      </a>
+
+      <div class="total-box">
+        <span>Tổng tiền</span>
+        <strong><span id="grand-total">0</span> đ</strong>
+        <button class="checkout-btn">
+          TIẾN HÀNH THANH TOÁN
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../js/cart.js"></script>
+</body>
+
+</html>
